@@ -16,6 +16,6 @@
 # puerta en rojo sobre la base y habría exigido una excepción para un hallazgo
 # que sí tiene arreglo. `openssl` no viene en la imagen de Alpine y el cifrado de
 # `backup.sh` lo necesita; `sha256sum` y `base64` los pone busybox.
-FROM postgres:16-alpine@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685
+FROM postgres:19-alpine@sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f
 
 RUN apk add --no-cache curl ca-certificates openssl
