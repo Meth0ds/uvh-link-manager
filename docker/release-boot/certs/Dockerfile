@@ -1,7 +1,7 @@
 # Builds a self-contained certificate generator for the production boot
 # contract. It is a separate image so the fixture never depends on the host
 # having openssl, on Windows or in CI.
-FROM alpine:3.21@sha256:48b0309ca019d89d40f670aa1bc06e426dc0931948452e8491e3d65087abc07d
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 RUN apk add --no-cache openssl
 
