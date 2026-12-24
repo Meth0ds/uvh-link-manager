@@ -343,7 +343,7 @@ final class NotificationCenterTest extends TestCase
 
     private function signIn(User $user): void
     {
-        $this->withCookie((string) config('session.cookie'), SessionManager::create(
+        $this->withCookie((string) config('uvh.session_cookie'), SessionManager::create(
             $user->id,
             Request::create('/'),
             (int) $user->refresh()->security_version,

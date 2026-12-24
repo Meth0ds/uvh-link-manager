@@ -178,6 +178,9 @@ async function main() {
   console.log("== backup drills: up");
   compose(["up", "-d", "--wait", "--wait-timeout", "300"]);
 
+  // A fresh checkout has no vendor directory for artisan or backup-drill.php.
+  compose(["run", "--rm", "--no-deps", "app", "composer", "install", "--no-interaction", "--prefer-dist", "--no-progress"]);
+
   // Key custody is an explicit, separate step. backup.sh must refuse without it.
   runnerCapture(["sh", "-c", "test -s /run/secrets/backup_key && echo present || echo absent"]);
   const missingKey = runner("backup.sh", { env: { BACKUP_TAG: "nokey", BACKUP_KEY_FILE: "/tmp/absent-key" } });

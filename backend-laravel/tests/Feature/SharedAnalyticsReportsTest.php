@@ -85,6 +85,7 @@ final class SharedAnalyticsReportsTest extends TestCase
 
     public function test_public_access_rejects_other_origins_tokens_and_csrf(): void
     {
+        config(['uvh.frontend_url' => 'https://reports.example.test']);
         $report = $this->report($this->payload($this->link()));
         $path = '/api/v1/shared-reports/'.$report['publicId'].'/access';
         $token = explode('#token=', $report['shareUrl'])[1];

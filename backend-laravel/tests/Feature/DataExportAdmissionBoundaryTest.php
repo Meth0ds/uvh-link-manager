@@ -47,7 +47,7 @@ final class DataExportAdmissionBoundaryTest extends TestCase
             $user->forceFill(['mfa_enabled' => true, 'mfa_secret' => UvhCrypto::encryptAtRest('JBSWY3DPEHPK3PXP'), 'recovery_codes' => [Ids::sha256Hex(self::CODE)]])->save();
         }
         $raw = SessionManager::create($user->id, Request::create('/'), (int) $user->security_version, true);
-        $this->withCookie((string) config('session.cookie'), $raw);
+        $this->withCookie((string) config('uvh.session_cookie'), $raw);
 
         return [$user, Ids::sha256Hex($raw)];
     }

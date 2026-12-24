@@ -168,6 +168,8 @@ jobs:
         # verificar otro árbol.
         env:
           UVH_REPO_ROOT: ${{ github.workspace }}
+          # Keep the full database suite within the job budget on slower runners.
+          COMPOSER_PROCESS_TIMEOUT: "1200"
         run: composer test
 
   digest-integrity:

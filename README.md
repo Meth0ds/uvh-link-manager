@@ -2,6 +2,8 @@
 
 # UVH Link Manager
 
+[English overview and local demo](README.en.md)
+
 ### Enlaces cortos, dominios propios, QR avanzados y analítica con seguridad por diseño
 
 [![CI](https://github.com/Meth0ds/uvh-link-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/Meth0ds/uvh-link-manager/actions/workflows/ci.yml)
@@ -557,3 +559,11 @@ equivalentes:
 - **Listo para producción:** además se han completado infraestructura real,
   restauración de backups, TLS/DNS, observabilidad, accesibilidad y revisión
   legal.
+
+## Licencia
+
+El código propio de UVH Link Manager se distribuye bajo la [GNU Affero General Public License, versión 3](LICENSE) (`AGPL-3.0-only`). Copyright © 2026 Meth0ds y colaboradores.
+
+Se permite el uso comercial. Si modificas UVH y tu versión admite interacción remota por red, debes ofrecer de forma visible a quienes interactúen con ella por esa vía acceso gratuito al código fuente correspondiente de esa versión, conforme a la sección 13.
+
+Los componentes de terceros conservan sus licencias, incluidas las de [Laravel](backend-laravel/README.md#license) y [Manrope](frontend/public/fonts/manrope-OFL.txt). Esta licencia no sustituye los permisos ya concedidos para versiones anteriores.

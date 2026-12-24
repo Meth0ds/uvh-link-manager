@@ -154,7 +154,7 @@ export function createRecoveryIO({ root, home, key, run, compose, stopFrontend, 
   }
   async function unpack(entry, source, folder) {
     if (await digestFile(source) !== entry.digest) fail('backup_integrity', 'La copia no coincide con su huella. No se ha restaurado nada.');
-    const tar = join(folder, 'payload.tar'), decipher = createDecipheriv('aes-256-gcm', Buffer.from(key, 'hex'), Buffer.from(entry.iv, 'hex'));
+    const tar = join(folder, 'payload.tar'), decipher = createDecipheriv('aes-256-gcm', Buffer.from(key, 'hex'), Buffer.from(entry.iv, 'hex'), { authTagLength: 16 });
     decipher.setAuthTag(Buffer.from(entry.tag, 'hex'));
     await pipeline(createReadStream(source), decipher, createWriteStream(tar, { flags: 'wx', mode: 0o600 }));
     // Authentication is complete before any archive is extracted.
