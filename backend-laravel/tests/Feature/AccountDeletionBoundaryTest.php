@@ -31,7 +31,7 @@ final class AccountDeletionBoundaryTest extends TestCase
     private function actorSession(User $user): string
     {
         $raw = SessionManager::create($user->id, Request::create('/'), (int) $user->security_version, true);
-        $this->withCookie((string) config('session.cookie'), $raw);
+        $this->withCookie((string) config('uvh.session_cookie'), $raw);
 
         return Ids::sha256Hex($raw);
     }
@@ -163,7 +163,7 @@ final class AccountDeletionBoundaryTest extends TestCase
         [$row, $token] = $this->pending($target);
         $otherSession = $owner === 'foreign' ? $this->actorSession($other) : null;
         if ($owner === 'anonymous') {
-            $this->withCookie((string) config('session.cookie'), '');
+            $this->withCookie((string) config('uvh.session_cookie'), '');
         }
         $response = $this->postJson('/api/v1/auth/account-deletion/confirm', ['token' => $token])->assertOk();
         $this->assertSame('scheduled', $row->refresh()->status);

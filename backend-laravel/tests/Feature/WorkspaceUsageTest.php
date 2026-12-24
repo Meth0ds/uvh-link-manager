@@ -282,7 +282,7 @@ final class WorkspaceUsageTest extends TestCase
         // The test must honour the active isolated environment instead of assuming
         // the development cookie name. E2E deliberately uses a distinct name so a
         // test session can never be confused with a local-development session.
-        $this->withCookie((string) config('session.cookie'), SessionManager::create($user->id, Request::create('/'), (int) $user->security_version, true));
+        $this->withCookie((string) config('uvh.session_cookie'), SessionManager::create($user->id, Request::create('/'), (int) $user->security_version, true));
     }
 
     private function path(Workspace $workspace): string

@@ -49,7 +49,7 @@ final class DataExportStreamLifetimeTest extends TestCase
             'recovery_codes' => array_map([Ids::class, 'sha256Hex'], [self::FIRST, self::SECOND]),
         ]);
         $raw = SessionManager::create($user->id, Request::create('/'), (int) $user->security_version, true);
-        $this->withCookie((string) config('session.cookie'), $raw);
+        $this->withCookie((string) config('uvh.session_cookie'), $raw);
         $plain = $this->stream(self::BODY);
         PrivateArtifact::write(self::PATH, $plain);
         fclose($plain);

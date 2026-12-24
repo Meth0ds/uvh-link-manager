@@ -115,7 +115,7 @@ final class DataExportDownloadLifecycleTest extends TestCase
         // le entregó. La confirmación pertenece a la sesión que descargó.
         $user = $this->mfaUser();
         $request = $this->readyExport($user, '{"account":{"email":"safe@example.test"}}');
-        $cookie = (string) config('session.cookie');
+        $cookie = (string) config('uvh.session_cookie');
         $sessionA = SessionManager::create($user->id, Request::create('/'), (int) $user->security_version, true);
         $this->withCookie($cookie, $sessionA);
         $this->post('/api/v1/auth/data-export/download', $this->credentials(self::RECOVERY))->assertOk();
@@ -441,7 +441,7 @@ final class DataExportDownloadLifecycleTest extends TestCase
         ])->save();
 
         // The step-up demands a fresh MFA window, exactly as the request does.
-        $this->withCookie((string) config('session.cookie'), SessionManager::create(
+        $this->withCookie((string) config('uvh.session_cookie'), SessionManager::create(
             $user->id,
             Request::create('/'),
             (int) $user->refresh()->security_version,

@@ -69,7 +69,7 @@ final class DataExportQueueCommitTest extends TestCase
             'recovery_codes' => [Ids::sha256Hex(self::CODE)],
         ]);
         $raw = SessionManager::create($user->id, Request::create('/'), (int) $user->security_version, true);
-        $this->withCookie((string) config('session.cookie'), $raw);
+        $this->withCookie((string) config('uvh.session_cookie'), $raw);
 
         return $user;
     }

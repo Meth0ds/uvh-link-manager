@@ -10,7 +10,7 @@ test("production images serve app and public SPA routes through Caddy and Nginx"
   // An empty app-root can exist even when the JS bundle fails to bootstrap.
   // Route-specific content proves that Angular actually rendered each page.
   const routes = [
-    ["/help", "Ayuda técnica de UVH Una respuesta. El siguiente paso."],
+    ["/help", "Centro de ayuda"],
     ["/status", "Estado del servicio"],
     ["/legal/terminos", "Términos del servicio"],
     ["/legal/privacidad", "Política de privacidad"],
