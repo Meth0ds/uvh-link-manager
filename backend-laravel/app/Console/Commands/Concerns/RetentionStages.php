@@ -470,9 +470,13 @@ trait RetentionStages
     {
         $total = 0;
         do {
+            // The condition is repeated on the DELETE itself. PostgreSQL does
+            // not re-run the subquery after waiting for a row lock, so a row
+            // that a concurrent transaction took out of scope (a link restored
+            // from the trash) would otherwise still be deleted.
             $deleted = DB::delete(
-                "DELETE FROM {$table} WHERE {$idColumn} IN (SELECT {$idColumn} FROM {$table} WHERE {$where} LIMIT {$batch})",
-                $params,
+                "DELETE FROM {$table} WHERE ({$where}) AND {$idColumn} IN (SELECT {$idColumn} FROM {$table} WHERE {$where} LIMIT {$batch})",
+                [...$params, ...$params],
             );
             $total += $deleted;
         } while ($deleted === $batch);
