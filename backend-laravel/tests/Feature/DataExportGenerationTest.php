@@ -115,6 +115,33 @@ final class DataExportGenerationTest extends TestCase
         $this->assertSame([], Storage::disk('local')->files('account-exports'));
     }
 
+    public function test_a_memory_shortage_is_retried_instead_of_blaming_the_export_size(): void
+    {
+        $user = User::factory()->create(['email_verified_at' => now()]);
+        $request = DataExportRequest::create([
+            'user_id' => $user->id,
+            'security_version' => (int) $user->security_version,
+            'status' => 'processing',
+        ]);
+
+        $previous = (string) ini_get('memory_limit');
+        ini_set('memory_limit', (string) (memory_get_usage(true) + 32 * 1024 * 1024));
+        $thrown = null;
+        try {
+            (new GenerateDataExportJob((int) $request->id))->handle();
+        } catch (\RuntimeException $error) {
+            $thrown = $error;
+        } finally {
+            ini_set('memory_limit', $previous);
+        }
+
+        $this->assertNotNull($thrown, 'The queue only retries a job that throws');
+        $request->refresh();
+        $this->assertSame('processing', $request->status);
+        $this->assertNull($request->failure_reason);
+        $this->assertSame([], Storage::disk('local')->files('account-exports'));
+    }
+
     public function test_a_security_rotation_while_generating_invalidates_the_export(): void
     {
         $user = User::factory()->create(['email_verified_at' => now()]);

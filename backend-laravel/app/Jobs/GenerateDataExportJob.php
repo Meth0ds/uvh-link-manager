@@ -128,10 +128,10 @@ class GenerateDataExportJob implements ShouldQueue
         // del de la cuenta.
         try {
             if (! $this->hasMemoryHeadroom(self::REQUIRED_MEMORY_HEADROOM)) {
+                // A crowded worker says nothing about the size of the account,
+                // so this is retried like any other generation error.
                 OperationalMetrics::increment('export.memory_budget_rejected');
-                $this->failTooLarge($userId, $requestId, $artifactPath);
-
-                return;
+                throw new \RuntimeException('Not enough free memory to generate the export');
             }
 
             $plain = fopen('php://temp/maxmemory:8388608', 'r+b');
