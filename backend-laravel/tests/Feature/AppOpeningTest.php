@@ -108,11 +108,16 @@ final class AppOpeningTest extends TestCase
     public function test_head_and_social_fetchers_do_not_consume_even_when_social_cards_are_disabled(): void
     {
         config(['sharing.social_previews' => false]);
-        $link = $this->link(['singleUse' => true]);
-        $this->head('https://uvh.es/'.$link['alias'])->assertStatus(302);
-        $this->withHeader('User-Agent', 'Twitterbot/1.0')->get('https://uvh.es/'.$link['alias'])->assertStatus(302);
-        self::assertSame(0, DB::table('click_events')->count());
-        self::assertSame(0, DB::table('links')->where('id', $link['id'])->value('click_count'));
+        foreach ([['singleUse' => true], ['maxClicks' => 1]] as $limit) {
+            $link = $this->link($limit);
+            // Not consuming them is only safe if they do not receive the
+            // destination either: otherwise the limit can be skipped at will.
+            $this->head('https://uvh.es/'.$link['alias'])->assertOk()->assertHeaderMissing('Location');
+            $this->withHeader('User-Agent', 'Twitterbot/1.0')->get('https://uvh.es/'.$link['alias'])
+                ->assertOk()->assertHeaderMissing('Location')->assertDontSee('example.org');
+            self::assertSame(0, DB::table('click_events')->where('link_id', $link['id'])->count());
+            self::assertSame(0, DB::table('links')->where('id', $link['id'])->value('click_count'));
+        }
     }
 
     public function test_native_retries_and_grants_do_not_consume_twice_and_revocation_is_live(): void

@@ -117,6 +117,17 @@ server {
         try_files "" @laravel;
     }
 
+    # The wrapper below is sandboxed without allow-same-origin, so its origin is
+    # opaque and a `same-origin` resource policy would block its own script.
+    location = /hcaptcha-frame.v1.js {
+        try_files /hcaptcha-frame.v1.js =404;
+        expires 1y;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Referrer-Policy no-referrer always;
+        add_header Cross-Origin-Resource-Policy cross-origin always;
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    }
+
     # hCaptcha runs in an isolated, sandboxed same-site wrapper so the vendor
     # script cannot inspect Angular's credential fields. This one document has
     # its own narrow CSP; the main SPA keeps Trusted Types and script-src self.
@@ -204,6 +215,17 @@ server {
     location = /sitemap.xml { try_files "" @laravel_public; }
     location ^~ /api/ { try_files "" @laravel_public; }
     location ^~ /r/ { try_files "" @laravel_public; }
+
+    # The wrapper below is sandboxed without allow-same-origin, so its origin is
+    # opaque and a `same-origin` resource policy would block its own script.
+    location = /hcaptcha-frame.v1.js {
+        try_files /hcaptcha-frame.v1.js =404;
+        expires 1y;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Referrer-Policy no-referrer always;
+        add_header Cross-Origin-Resource-Policy cross-origin always;
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    }
 
     location = /hcaptcha-frame.html {
         try_files /hcaptcha-frame.html =404;

@@ -360,8 +360,13 @@ class RedirectService
                     return;
                 }
                 if (! empty($ctx['inspect_only'])) {
-                    $outcome = (($fresh->single_use && $fresh->used_at) || ($fresh->max_clicks !== null && $fresh->click_count >= $fresh->max_clicks))
-                        ? ['kind' => 'gone'] : ['kind' => 'redirect', 'location' => $destination, 'link_id' => $id, 'analytics_recorded' => true];
+                    // A request that does not consume a limited link must not
+                    // receive what the limit protects.
+                    $outcome = match (true) {
+                        ($fresh->single_use && $fresh->used_at) || ($fresh->max_clicks !== null && $fresh->click_count >= $fresh->max_clicks) => ['kind' => 'gone'],
+                        $fresh->single_use || $fresh->max_clicks !== null => ['kind' => 'withheld'],
+                        default => ['kind' => 'redirect', 'location' => $destination, 'link_id' => $id, 'analytics_recorded' => true],
+                    };
 
                     return;
                 }
