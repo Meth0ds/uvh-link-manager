@@ -33,7 +33,7 @@ export async function loginFromBrowser(page: Page, email: string, password = E2E
 export async function logoutFromBrowser(page: Page): Promise<void> {
   await page.getByRole("button", { name: "Menú de usuario" }).click();
   await page.getByRole("menuitem", { name: "Cerrar sesión" }).click();
-  await expect.poll(() => new URL(page.url()).pathname).toBe("/");
+  await expect.poll(() => new URL(page.url()).pathname).toBe("/es/");
 }
 
 /** Creates a unique account and crosses the real email-verification boundary. */

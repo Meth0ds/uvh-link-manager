@@ -27,6 +27,9 @@ x-php-service: &php-service
   working_dir: /app
   volumes:
     - ./backend-laravel:/app
+    # Legal acceptance reads the published document manifest. The production
+    # image copies it here; this stack runs the source tree, so it is mounted.
+    - ./shared/localisation:/app/resources/localisation:ro
     # The export path sizes its work against the production worker ceiling, so
     # this stack runs with the same one. Without it a maximum-size export is
     # refused by its own memory guard before a crash drill can reach it.
@@ -142,6 +145,10 @@ services:
   tools:
     <<: *php-service
     profiles: [tools]
+    # The inherited resolver is the `dns-fixture` container, which
+    # `run --no-deps` never starts. Without this override Composer cannot
+    # resolve any host on a checkout that has no vendor directory yet.
+    dns: []
 
   postgres:
     image: postgres:16-alpine@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685
@@ -356,7 +363,7 @@ services:
   # VA queries this server directly. An empty `/zones` at boot is fine: `auto`
   # picks the file up within its reload window.
   coredns:
-    image: coredns/coredns:1.14.7@sha256:7efd3c635b03efd68c4e8398fc45f0d993d0e9ab016f72c1cefb0fd6d01aa286
+    image: coredns/coredns:1.15.0@sha256:0a9d8c8ddf34347eb59aad9a8784f0710de88d6d112726d11d271f9bc6daca26
     command: ["-conf", "/etc/coredns/Corefile"]
     volumes:
       - ./docker/tls-e2e/Corefile:/etc/coredns/Corefile:ro
@@ -415,7 +422,7 @@ services:
   # zone publishes and what the platform's probe pins (`CURLOPT_RESOLVE`), so
   # nothing depends on DNS round trips for the customer hostname.
   edge:
-    image: caddy:2.11.7-alpine@sha256:d8542f48d34a9cf4e4c11a478865229840e87e4c96ea3f439101f31a5d35f75f
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     environment:
       ACME_EMAIL: *acme-email
     volumes:

@@ -9,7 +9,7 @@ import { randomUUID } from 'node:crypto';
 
 const root = realpathSync(mkdtempSync(join(tmpdir(), 'uvh-sea-linux-')));
 const container = 'uvh-sea-linux-' + randomUUID();
-const image = 'php:8.4.27-cli@sha256:1d7cdadb6f25e13425abcd9e7648955b7c297b6fb70e5a8f95b77f28df3bf8d8';
+const image = 'php:8.4.29-cli@sha256:d651ca5519da2540f5c7c90488f6e6296a8a768abe6d379a6f53b73d5c413b89';
 const docker = args => execFileSync('docker', args, { encoding: 'utf8', timeout: 180000, maxBuffer: 4 * 1024 * 1024 });
 function read(path, port = 4320) {
   return docker(['exec', container, 'php', '-r', `echo file_get_contents(${JSON.stringify(`http://127.0.0.1:${port}${path}`)});`]);

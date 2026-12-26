@@ -23,7 +23,7 @@ For example, a team can print one QR code for a campaign, route visitors by devi
 
 ## Explore the dashboard locally
 
-With Git and Node.js 22 installed, run the following commands. The preview uses sample data and requires no account, database or API server.
+With Git and Node.js 24 installed, run the following commands. The preview uses sample data and requires no account, database or API server.
 
 ```sh
 git clone https://github.com/Meth0ds/uvh-link-manager.git
@@ -40,7 +40,7 @@ The [preview](frontend/design-preview/README.md) blocks API writes. Keep it loca
 
 ## Run the full stack
 
-Start Docker Desktop. In a fresh terminal at the repository root, use a POSIX shell and Node.js 22. On first setup, create the local configuration files below. Skip the copy and key generation steps if your environment is already configured.
+Start Docker Desktop. In a fresh terminal at the repository root, use a POSIX shell and Node.js 24. On first setup, create the local configuration files below. Skip the copy and key generation steps if your environment is already configured.
 
 ```sh
 cp -n .env.docker.local.example .env.docker.local
@@ -48,6 +48,7 @@ cp -n backend-laravel/.env.example backend-laravel/.env
 docker compose -f docker-compose.local.yml --env-file .env.docker.local up -d postgres redis
 docker compose -f docker-compose.local.yml --env-file .env.docker.local run --rm php composer install
 docker compose -f docker-compose.local.yml --env-file .env.docker.local run --rm php php artisan key:generate
+docker compose -f docker-compose.local.yml --env-file .env.docker.local run --rm php php artisan migrate
 docker compose -f docker-compose.local.yml --env-file .env.docker.local --profile laravel up -d
 cd frontend && npm ci && npm start
 ```

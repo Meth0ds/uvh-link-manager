@@ -20,6 +20,9 @@ export default defineConfig({
   outputDir: "test-results",
   use: {
     baseURL: "http://127.0.0.1:4201",
+    // The dev server negotiates the language of "/" and these journeys read
+    // the Spanish interface.
+    locale: "es-ES",
     // A missing response or obstructed control must fail quickly enough to
     // produce useful diagnostics instead of consuming the whole journey.
     actionTimeout: 60_000,

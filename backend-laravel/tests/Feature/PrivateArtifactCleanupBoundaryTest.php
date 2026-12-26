@@ -26,14 +26,27 @@ use Tests\TestCase;
 
 final class PrivateArtifactCleanupBoundaryTest extends TestCase
 {
+    private string $previousMemoryLimit;
+
     protected function setUp(): void
     {
         parent::setUp();
+        // The export job refuses to start without free memory. A real worker is
+        // a fresh process; this one carries every test that ran before, so it
+        // gets the same ceiling on top of what it already uses.
+        $this->previousMemoryLimit = (string) ini_get('memory_limit');
+        ini_set('memory_limit', (string) (memory_get_usage(true) + 256 * 1024 * 1024));
         DB::statement('TRUNCATE users, mail_outbox, audit_events, audit_outbox, operational_metrics RESTART IDENTITY CASCADE');
         Storage::fake('local');
         Queue::fake();
         $this->disableCookieEncryption();
         $this->withCredentials()->withCookie('uvh_csrf', 'artifact-boundary')->withHeader('X-CSRF-Token', 'artifact-boundary');
+    }
+
+    protected function tearDown(): void
+    {
+        ini_set('memory_limit', $this->previousMemoryLimit);
+        parent::tearDown();
     }
 
     private function owner(): User

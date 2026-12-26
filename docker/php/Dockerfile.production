@@ -2,7 +2,7 @@
 # release es, el digest qué bytes son. Dependabot propone la actualización y
 # `scripts/check-image-digests.mjs` verifica en CI que el digest sigue
 # resolviendo y avisa si la etiqueta ya apunta a otro sitio.
-FROM composer:2@sha256:aaeab4b6b031e0a88efb907f0f26b563532a644fc2f4ea0d000ecf8658f7a2b8 AS vendor
+FROM composer:2@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e AS vendor
 
 WORKDIR /build
 COPY backend-laravel/composer.json backend-laravel/composer.lock ./
@@ -25,7 +25,7 @@ RUN APP_ENV=local \
     composer dump-autoload --no-dev --classmap-authoritative --no-interaction \
     && php -r 'require "vendor/autoload.php"; if (!class_exists("Resend")) { fwrite(STDERR, "Resend SDK missing from production dependencies\n"); exit(1); }'
 
-FROM php:8.4.27-fpm-bookworm@sha256:6d2c08c2ce0548e9bc55e21aab68f5a2613e635e4225fdea84290459728995e7
+FROM php:8.4.29-fpm-bookworm@sha256:8f2f9ada86be4a7b638132043aad265b384ff175a2204e17fd292850ce12a16a
 # Security floor for CVE-2026-109618 / CVE-2026-109619 (PHP advisory, 2026-10-21).
 # Fail closed if a future base change accidentally reintroduces an older runtime.
 RUN php -r 'if (version_compare(PHP_VERSION, "8.4.27", "<")) { fwrite(STDERR, "PHP 8.4.27 or newer required\n"); exit(1); }'
