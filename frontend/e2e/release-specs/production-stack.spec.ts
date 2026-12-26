@@ -34,3 +34,24 @@ test("release proxy emits the browser security policy and reaches PHP-FPM", asyn
   expect(health.status()).toBe(200);
   expect(await health.json()).toMatchObject({ ok: true, service: "uvh-api" });
 });
+
+test("the sandboxed captcha frame can load its own script on both hosts", async ({ page }) => {
+  // The vendor SDK is external and not needed to prove that our two files load.
+  await page.route("https://js.hcaptcha.com/**", (route) => route.abort());
+  for (const url of ["https://app.uvh.localhost:8443/auth", "https://uvh.localhost:8443/help"]) {
+    await page.goto(url);
+    await page.evaluate(() => {
+      const frame = document.createElement("iframe");
+      frame.id = "captcha-probe";
+      // Same sandbox as the widget: without allow-same-origin the origin is opaque.
+      frame.setAttribute("sandbox", "allow-scripts allow-forms allow-popups");
+      frame.src = "/hcaptcha-frame.html";
+      document.body.appendChild(frame);
+    });
+    const frame = await (await page.waitForSelector("#captcha-probe", { state: "attached" })).contentFrame();
+    await frame!.waitForLoadState("load");
+    await expect
+      .poll(() => frame!.evaluate(() => typeof (window as unknown as Record<string, unknown>)["uvhHcaptchaSdkReady"]), { message: url })
+      .toBe("function");
+  }
+});
