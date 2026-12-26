@@ -96,6 +96,10 @@ class RedirectController
             ]);
         }
 
+        if ($outcome['kind'] === 'withheld') {
+            return VisitorAnswer::notice(__('visitor.limited_title'), __('visitor.limited_body'), 200);
+        }
+
         if ($outcome['kind'] === 'password_required') {
             return VisitorAnswer::passwordRequired($request, $alias);
         }

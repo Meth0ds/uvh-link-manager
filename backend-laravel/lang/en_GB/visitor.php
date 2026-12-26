@@ -47,6 +47,8 @@ return [
     'wait_minute' => 'Wait a minute before trying again.',
     'exhausted_title' => 'Link limit reached',
     'exhausted_body' => 'This link is no longer available: its click limit or single use has been reached.',
+    'limited_title' => 'Limited-use link',
+    'limited_body' => 'Open it in a browser to continue. Link previews and automated checks neither use it up nor see its destination.',
     'paused_title' => 'Link paused',
     'paused_body' => 'This link is temporarily disabled.',
     'expired_title' => 'Link expired',

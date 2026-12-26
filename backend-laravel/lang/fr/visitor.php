@@ -47,6 +47,8 @@ return [
     'wait_minute' => 'Patientez une minute avant de réessayer.',
     'exhausted_title' => 'Lien épuisé',
     'exhausted_body' => 'Ce lien n’est plus disponible (limite de clics ou usage unique atteint).',
+    'limited_title' => 'Lien à usage limité',
+    'limited_body' => 'Ouvrez-le dans un navigateur pour continuer. Les aperçus et les vérifications automatiques ne le consomment pas et ne voient pas sa destination.',
     'paused_title' => 'Lien suspendu',
     'paused_body' => 'Ce lien est temporairement désactivé.',
     'expired_title' => 'Lien expiré',
