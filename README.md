@@ -137,7 +137,7 @@ docker-compose.e2e / async-e2e / release-e2e / release-boot / backup-e2e /
 
 ## Inicio rápido
 
-Requisitos: Git, Docker Desktop y Node.js 22.
+Requisitos: Git, Docker Desktop y Node.js 24.
 
 ### Windows
 
@@ -153,6 +153,7 @@ Copy-Item .env.docker.local.example .env.docker.local
 Copy-Item backend-laravel/.env.example backend-laravel/.env
 docker compose -f docker-compose.local.yml --env-file .env.docker.local run --rm php composer install
 docker compose -f docker-compose.local.yml --env-file .env.docker.local run --rm php php artisan key:generate
+docker compose -f docker-compose.local.yml --env-file .env.docker.local run --rm php php artisan migrate
 
 # 4. Prepara Angular y abre el panel local compilado: "Iniciar entorno".
 Push-Location frontend; npm ci; Pop-Location
@@ -167,6 +168,7 @@ cp backend-laravel/.env.example backend-laravel/.env
 docker compose -f docker-compose.local.yml --env-file .env.docker.local up -d postgres redis
 docker compose -f docker-compose.local.yml --env-file .env.docker.local run --rm php composer install
 docker compose -f docker-compose.local.yml --env-file .env.docker.local run --rm php php artisan key:generate
+docker compose -f docker-compose.local.yml --env-file .env.docker.local run --rm php php artisan migrate
 docker compose -f docker-compose.local.yml --env-file .env.docker.local --profile laravel up -d
 
 cd frontend && npm ci && UVH_FRENCH_ENABLED=true npm start

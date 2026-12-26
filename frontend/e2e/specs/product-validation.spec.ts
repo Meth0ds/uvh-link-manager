@@ -381,12 +381,14 @@ test("estado público falla cerrado sin monitor y conserva accesibilidad", async
   await expect(page.getByRole("heading", { name: "Estado desconocido" })).toBeVisible();
 
   // Follow the current public shell backwards from the refresh control:
-  // account entry, theme, five navigation links, brand and skip link.
+  // account entry, theme, language, five navigation links, brand and skip link.
   await page.getByRole("button", { name: "Actualizar" }).focus();
   await page.keyboard.press("Shift+Tab");
   await expect(page.getByRole("banner").getByRole("link", { name: "Entrar", exact: true })).toBeFocused();
   await page.keyboard.press("Shift+Tab");
   await expect(page.getByRole("switch", { name: "Modo oscuro" })).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(page.getByRole("banner").locator(".language-trigger")).toBeFocused();
   for (const name of ["Denunciar enlace", "Privacidad", "Términos", "Estado del servicio", "Ayuda"]) {
     await page.keyboard.press("Shift+Tab");
     await expect(page.getByRole("navigation", { name: "Navegación pública", exact: true }).getByRole("link", { name, exact: true })).toBeFocused();
@@ -572,13 +574,14 @@ test("la purga irreversible exige frase y contraseña y elimina el enlace", asyn
   await page.getByRole("main").locator("app-page-header").getByRole("button", { name: "Crear enlace" }).click();
   const alias = `purge-${Date.now()}`;
   await page.getByLabel("URL de destino").fill("https://example.com/disposable");
-  await page.getByLabel("Alias (opcional)").fill(alias);
+  await page.getByLabel("Alias — opcional").fill(alias);
   const createResponse = page.waitForResponse((response) =>
     response.url().endsWith("/api/v1/links") && response.request().method() === "POST");
   // "Crear enlace" also names the sidebar and shell actions; the one this form
   // submits is the dialog's.
   await page.getByRole("dialog").getByRole("button", { name: "Crear enlace", exact: true }).click();
   expect((await createResponse).status()).toBe(201);
+  await page.getByRole("dialog").getByRole("button", { name: "Ver detalle" }).click();
 
   await page.getByRole("button", { name: "Más acciones" }).click();
   await page.getByRole("menuitem", { name: "Eliminar" }).click();

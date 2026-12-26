@@ -55,7 +55,7 @@ services:
   # line as the production edge: 1.27-alpine was Alpine 3.21.3 with openssl
   # 3.3.3-r0, which the image gate rejects for `CVE-2026-31789`.
   edge:
-    image: nginx:1.31-alpine@sha256:3a7edb153fcd67884f51775c8bed68a418fac7328a31d2be4c4ed5cae816ce8d
+    image: nginx:1.31-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
     depends_on:
       app:
         condition: service_healthy

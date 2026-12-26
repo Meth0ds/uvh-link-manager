@@ -23,7 +23,7 @@ test("workspace y enlace recorren creación, edición, pausa, papelera y restaur
   const originalDestination = "https://example.com/original";
   const updatedDestination = "https://example.com/actualizado";
   await page.getByLabel("URL de destino").fill(originalDestination);
-  await page.getByLabel("Alias (opcional)").fill(alias);
+  await page.getByLabel("Alias — opcional").fill(alias);
   // The availability hint is deliberately best-effort. The authoritative
   // uniqueness check is the transactional create endpoint asserted below.
   const createResponse = page.waitForResponse((response) =>
@@ -32,6 +32,7 @@ test("workspace y enlace recorren creación, edición, pausa, papelera y restaur
   // submits is the dialog's.
   await page.getByRole("dialog").getByRole("button", { name: "Crear enlace", exact: true }).click();
   expect((await createResponse).status()).toBe(201);
+  await page.getByRole("dialog").getByRole("button", { name: "Ver detalle" }).click();
   await expect(page.getByRole("heading", { name: new RegExp(alias) })).toBeVisible();
 
   await page.getByRole("button", { name: "Más acciones" }).click();
