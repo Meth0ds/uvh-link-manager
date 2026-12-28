@@ -8,7 +8,7 @@
 # comprueba en CI que el digest sigue resolviendo.
 FROM composer:2@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e AS composer
 
-FROM php:8.4.29-cli@sha256:d651ca5519da2540f5c7c90488f6e6296a8a768abe6d379a6f53b73d5c413b89
+FROM php:8.6.0-cli@sha256:9bc69093cdff73d2dcf12bc34f4c308b8496a27dc3e6a4d0c332877289c6bf13
 # Security floor for CVE-2026-109618 / CVE-2026-109619 (PHP advisory, 2026-10-21).
 # Fail closed if a future base change accidentally reintroduces an older runtime.
 RUN php -r 'if (version_compare(PHP_VERSION, "8.4.27", "<")) { fwrite(STDERR, "PHP 8.4.27 or newer required\n"); exit(1); }'
